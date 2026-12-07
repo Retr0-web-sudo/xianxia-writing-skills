@@ -1,0 +1,127 @@
+{
+ "source": "first 60 chapters of Tales_of_Herding_Gods, Renegade_Immortal, Jade_Dynasty, Reverend_Insanity, Shrouding_the_Heavens, Tales_of_Demons_and_Gods, Soul_Land_1_Douluo_Dalu, Soul_Land_3_Legend_of_the_Dragon_King, The_Sacred_Ruins, Perfect_World",
+ "per_novel": {
+  "Tales_of_Herding_Gods": {
+   "cutaway_%": 0.0,
+   "talked_before_seen": 28,
+   "setup_gap_%": 36.7,
+   "plants": 31,
+   "hook_endings_%": 58.3,
+   "recurring_rivals": 46,
+   "_lead": "Qin"
+  },
+  "Renegade_Immortal": {
+   "cutaway_%": 0.0,
+   "talked_before_seen": 14,
+   "setup_gap_%": 17.5,
+   "plants": 15,
+   "hook_endings_%": 33.3,
+   "recurring_rivals": 15,
+   "_lead": "Wang"
+  },
+  "Jade_Dynasty": {
+   "cutaway_%": 3.3,
+   "talked_before_seen": 23,
+   "setup_gap_%": 18.3,
+   "plants": 8,
+   "hook_endings_%": 50.0,
+   "recurring_rivals": 16,
+   "_lead": "Shaw"
+  },
+  "Reverend_Insanity": {
+   "cutaway_%": 11.7,
+   "talked_before_seen": 8,
+   "setup_gap_%": 10.0,
+   "plants": 7,
+   "hook_endings_%": 36.7,
+   "recurring_rivals": 11,
+   "_lead": "Fang"
+  },
+  "Shrouding_the_Heavens": {
+   "cutaway_%": 21.7,
+   "talked_before_seen": 16,
+   "setup_gap_%": 31.7,
+   "plants": 15,
+   "hook_endings_%": 55.0,
+   "recurring_rivals": 7,
+   "_lead": "Fan"
+  },
+  "Tales_of_Demons_and_Gods": {
+   "cutaway_%": 6.7,
+   "talked_before_seen": 26,
+   "setup_gap_%": 33.3,
+   "plants": 17,
+   "hook_endings_%": 45.0,
+   "recurring_rivals": 25,
+   "_lead": "Nie"
+  },
+  "Soul_Land_1_Douluo_Dalu": {
+   "cutaway_%": 5.0,
+   "talked_before_seen": 32,
+   "setup_gap_%": 38.3,
+   "plants": 16,
+   "hook_endings_%": 36.7,
+   "recurring_rivals": 44,
+   "_lead": "Tang"
+  },
+  "Soul_Land_3_Legend_of_the_Dragon_King": {
+   "cutaway_%": 3.3,
+   "talked_before_seen": 8,
+   "setup_gap_%": 25.0,
+   "plants": 8,
+   "hook_endings_%": 51.7,
+   "recurring_rivals": 9,
+   "_lead": "Tang"
+  },
+  "The_Sacred_Ruins": {
+   "cutaway_%": 0.0,
+   "talked_before_seen": 24,
+   "setup_gap_%": 38.3,
+   "plants": 40,
+   "hook_endings_%": 55.0,
+   "recurring_rivals": 25,
+   "_lead": "Feng"
+  },
+  "Perfect_World": {
+   "cutaway_%": 15.0,
+   "talked_before_seen": 31,
+   "setup_gap_%": 26.7,
+   "plants": 28,
+   "hook_endings_%": 28.3,
+   "recurring_rivals": 36,
+   "_lead": "Shi"
+  }
+ },
+ "ranges": {
+  "cutaway_%": {
+   "min": 0.0,
+   "median": 4.15,
+   "max": 21.7
+  },
+  "talked_before_seen": {
+   "min": 8,
+   "median": 23.5,
+   "max": 32
+  },
+  "setup_gap_%": {
+   "min": 10.0,
+   "median": 29.2,
+   "max": 38.3
+  },
+  "plants": {
+   "min": 7,
+   "median": 15.5,
+   "max": 40
+  },
+  "hook_endings_%": {
+   "min": 28.3,
+   "median": 47.5,
+   "max": 58.3
+  },
+  "recurring_rivals": {
+   "min": 7,
+   "median": 20.5,
+   "max": 46
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "source": "first 60 chapters of: Tales_of_Herding_Gods, Renegade_Immortal, Jade_Dynasty, Reverend_Insanity, Shrouding_the_Heavens, Tales_of_Demons_and_Gods, Soul_Land_1_Douluo_Dalu, Soul_Land_3_Legend_of_the_Dragon_King, The_Sacred_Ruins, Perfect_World",
+ "per_novel": {
+  "Tales_of_Herding_Gods": {
+   "foreshadow_per_1k": 0.108,
+   "mystery_per_1k": 2.795,
+   "reveal_per_1k": 0.385,
+   "scheme_per_1k": 0.492,
+   "reflection_per_1k": 0.063,
+   "inner_q_per_1k": 0.657,
+   "active_threads": 14.316,
+   "new_names": 3.404,
+   "long_callbacks": 2.754
+  },
+  "Renegade_Immortal": {
+   "foreshadow_per_1k": 0.225,
+   "mystery_per_1k": 1.367,
+   "reveal_per_1k": 0.42,
+   "scheme_per_1k": 0.223,
+   "reflection_per_1k": 0.141,
+   "inner_q_per_1k": 0.331,
+   "active_threads": 7.719,
+   "new_names": 1.491,
+   "long_callbacks": 1.07
+  },
+  "Jade_Dynasty": {
+   "foreshadow_per_1k": 0.125,
+   "mystery_per_1k": 1.514,
+   "reveal_per_1k": 0.458,
+   "scheme_per_1k": 0.099,
+   "reflection_per_1k": 0.169,
+   "inner_q_per_1k": 0.509,
+   "active_threads": 8.772,
+   "new_names": 3.368,
+   "long_callbacks": 1.421
+  },
+  "Reverend_Insanity": {
+   "foreshadow_per_1k": 0.071,
+   "mystery_per_1k": 1.434,
+   "reveal_per_1k": 0.503,
+   "scheme_per_1k": 0.279,
+   "reflection_per_1k": 0.166,
+   "inner_q_per_1k": 0.489,
+   "active_threads": 4.632,
+   "new_names": 1.193,
+   "long_callbacks": 0.877
+  },
+  "Shrouding_the_Heavens": {
+   "foreshadow_per_1k": 0.283,
+   "mystery_per_1k": 3.131,
+   "reveal_per_1k": 0.579,
+   "scheme_per_1k": 0.262,
+   "reflection_per_1k": 0.47,
+   "inner_q_per_1k": 1.692,
+   "active_threads": 5.632,
+   "new_names": 1.877,
+   "long_callbacks": 0.474
+  },
+  "Tales_of_Demons_and_Gods": {
+   "foreshadow_per_1k": 0.337,
+   "mystery_per_1k": 1.722,
+   "reveal_per_1k": 0.529,
+   "scheme_per_1k": 0.477,
+   "reflection_per_1k": 0.071,
+   "inner_q_per_1k": 2.547,
+   "active_threads": 10.035,
+   "new_names": 2.404,
+   "long_callbacks": 1.754
+  },
+  "Soul_Land_1_Douluo_Dalu": {
+   "foreshadow_per_1k": 0.127,
+   "mystery_per_1k": 2.367,
+   "reveal_per_1k": 0.162,
+   "scheme_per_1k": 0.415,
+   "reflection_per_1k": 0.15,
+   "inner_q_per_1k": 0.727,
+   "active_threads": 15.561,
+   "new_names": 4.561,
+   "long_callbacks": 2.14
+  },
+  "Soul_Land_3_Legend_of_the_Dragon_King": {
+   "foreshadow_per_1k": 0.433,
+   "mystery_per_1k": 1.262,
+   "reveal_per_1k": 0.386,
+   "scheme_per_1k": 0.169,
+   "reflection_per_1k": 0.0,
+   "inner_q_per_1k": 1.043,
+   "active_threads": 5.947,
+   "new_names": 1.439,
+   "long_callbacks": 1.088
+  },
+  "The_Sacred_Ruins": {
+   "foreshadow_per_1k": 0.159,
+   "mystery_per_1k": 2.103,
+   "reveal_per_1k": 0.827,
+   "scheme_per_1k": 0.166,
+   "reflection_per_1k": 0.101,
+   "inner_q_per_1k": 1.625,
+   "active_threads": 7.491,
+   "new_names": 1.544,
+   "long_callbacks": 0.754
+  },
+  "Perfect_World": {
+   "foreshadow_per_1k": 0.339,
+   "mystery_per_1k": 1.973,
+   "reveal_per_1k": 0.158,
+   "scheme_per_1k": 0.057,
+   "reflection_per_1k": 0.326,
+   "inner_q_per_1k": 0.757,
+   "active_threads": 11.632,
+   "new_names": 2.93,
+   "long_callbacks": 1.368
+  }
+ },
+ "ranges": {
+  "foreshadow_per_1k": {
+   "min": 0.071,
+   "median": 0.192,
+   "max": 0.433
+  },
+  "mystery_per_1k": {
+   "min": 1.262,
+   "median": 1.848,
+   "max": 3.131
+  },
+  "reveal_per_1k": {
+   "min": 0.158,
+   "median": 0.439,
+   "max": 0.827
+  },
+  "scheme_per_1k": {
+   "min": 0.057,
+   "median": 0.242,
+   "max": 0.492
+  },
+  "reflection_per_1k": {
+   "min": 0.0,
+   "median": 0.145,
+   "max": 0.47
+  },
+  "inner_q_per_1k": {
+   "min": 0.331,
+   "median": 0.742,
+   "max": 2.547
+  },
+  "active_threads": {
+   "min": 4.632,
+   "median": 8.245,
+   "max": 15.561
+  },
+  "new_names": {
+   "min": 1.193,
+   "median": 2.14,
+   "max": 4.561
+  },
+  "long_callbacks": {
+   "min": 0.474,
+   "median": 1.228,
+   "max": 2.754
+  }
+ }
+}
