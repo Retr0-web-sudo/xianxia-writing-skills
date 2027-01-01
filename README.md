@@ -4,7 +4,7 @@ Eight [Claude Code](https://docs.claude.com/en/docs/claude-code) skills for writ
 fiction (xianxia, xuanhuan, wuxia-adjacent web serials) that reads like the translated web
 novels readers love, and not like AI.
 
-Four of the skills include **checker scripts**, measured against chapters of real novels
+Five of the skills include **checker scripts**, measured against chapters of real novels
 rather than vague style advice. Each reports how a chapter or arc compares with the range of
 the reference novels.
 
@@ -47,6 +47,36 @@ python skills/story-architecture/scripts/architecture.py arc ch01.txt ch02.txt .
 ```
 
 Chapters can be `.txt`, `.md` or `.docx`.
+
+### Audit an entire manuscript
+
+The repository also includes a single local runner that uses all five existing checkers:
+
+```sh
+python check_manuscript.py ch01.txt ch02.docx ch03.md
+python check_manuscript.py chapters/ --arc
+python check_manuscript.py chapters/ --arc --json > manuscript-report.json
+```
+
+Explicit file arguments retain their order. A directory expands its immediate `.txt`,
+`.md`, and `.docx` files in natural filename order (chapter 2 before chapter 10);
+use explicit file arguments if your chapter order is different. The runner validates
+and normalizes the input, preserves DOCX paragraph and line breaks, and reports each
+checker separately. It neither alters your drafts nor recalibrates the source ranges.
+
+Exit status: `0` no scored checker flagged a deviation, `1` at least one scored
+checker flagged a deviation, `2` invalid input or checker execution failure. Scenes
+under 500 words and arc runs shorter than the 60-chapter calibration set are reported
+as advisory (not counted toward status 1); arc checks require at least four chapters.
+The 500-word cutoff is a practical guard, not a statistically calibrated threshold.
+A successful exit on only advisory material is not a quality pass. Reports may quote
+parts of the manuscript, so keep them private unless you intend to share them.
+
+Run the regression suite (Python 3.9+, standard library only):
+
+```sh
+python -m unittest discover -s tests -v
+```
 
 ## How the numbers were made
 
