@@ -17,7 +17,11 @@ Per-chapter metrics (averaged over the arc), all heuristic:
   scheme_per_1k       plan, scheme, calculate, trap, bait, pawn, chess, use him...
 Calibration: the first 60 chapters (openings) of each reference novel.
 """
-import re, os, sys, json, glob, statistics as st
+import re, os, sys, json, statistics as st
+
+from pathlib import Path
+from zipfile import ZipFile, BadZipFile
+from xml.etree import ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RANGES = os.path.join(HERE, "..", "references", "depth_ranges.json")
@@ -62,6 +66,8 @@ def chapter_metrics(text):
 
 def arc_metrics(chapters):
     """chapters: list of texts in order. Returns averaged metrics."""
+    if not chapters:
+        raise ValueError("At least one chapter is required")
     rows, last_seen, seen = [], {}, set()
     for i, t in enumerate(chapters):
         f, nm, w = chapter_metrics(t)
@@ -72,7 +78,7 @@ def arc_metrics(chapters):
         f["long_callbacks"] = len([n for n in present if n in last_seen and i - last_seen[n] >= 8])
         for n in present: last_seen[n] = i
         seen |= present
-        if i >= 3: rows.append(f)   # skip the first 3 chapters (everything is new there)
+        if i >= 3 or len(chapters) < 4: rows.append(f)  # keep shorter drafts usable; advisory only
     return {k: round(st.mean(r[k] for r in rows), 3) for k in rows[0]}
 
 def load_opening(src, book, n=OPENING):
@@ -102,19 +108,61 @@ def show(table):
     print(f"{'metric':<20}" + "".join(f"{b[:14]:>16}" for b in table))
     for k in keys: print(f"{k:<20}" + "".join(f"{table[b][k]:>16.2f}" for b in table))
 
-def arc(paths):
+def read_chapters(paths):
+    """Read ordered files and expand folders in natural, numeric filename order."""
+    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    extensions = {".txt", ".md", ".docx"}
     files = []
-    for p in paths:
-        files += sorted(glob.glob(os.path.join(p, "*.txt"))) if os.path.isdir(p) else [p]
-    def num(f):
-        m = re.search(r"Ch(\d+)|Chapter (One|Two)", os.path.basename(f))
-        if not m: return 0
-        return int(m.group(1)) if m.group(1) else {"One": 1, "Two": 2}[m.group(2)]
-    files = sorted(files, key=num)
-    texts = [open(f, encoding="utf-8-sig").read() for f in files]
+    for value in paths:
+        path = Path(value)
+        if path.is_dir():
+            candidates = sorted((p for p in path.iterdir() if p.is_file() and
+                                 p.suffix.lower() in extensions and not p.name.startswith("~$")),
+                                key=lambda p: tuple((0, int(x)) if x.isdigit() else (1, x.casefold())
+                                                    for x in re.split(r"(\d+)", p.name)))
+            if not candidates:
+                raise ValueError(f"No chapters in {path}")
+            files.extend(candidates)
+        else:
+            files.append(path)
+    if not files:
+        raise ValueError("Supply one or more chapters")
+    if len(set(p.resolve() for p in files)) != len(files):
+        raise ValueError("Duplicate chapter input")
+    texts = []
+    for p in files:
+        if p.suffix.lower() not in extensions or not p.is_file():
+            raise ValueError(f"Unsupported or missing chapter: {p}")
+        if p.suffix.lower() == ".docx":
+            with ZipFile(p) as archive:
+                info = archive.getinfo("word/document.xml")
+                if info.file_size > 20_000_000:
+                    raise ValueError(f"Uncompressed DOCX text exceeds 20 MB: {p}")
+                document = ET.fromstring(archive.read(info))
+            text = "\n".join("".join(e.text or "" if e.tag == ns + "t" else
+                                       "\t" if e.tag == ns + "tab" else "\n"
+                                       for e in para.iter() if e.tag in
+                                       (ns + "t", ns + "tab", ns + "br", ns + "cr"))
+                             for para in document.iter(ns + "p"))
+        else:
+            text = p.read_text(encoding="utf-8-sig")
+        if not text.strip():
+            raise ValueError(f"Empty chapter: {p}")
+        texts.append(text)
+    return texts
+
+
+def arc(paths):
+    try:
+        texts = read_chapters(paths)
+    except (OSError, ValueError, BadZipFile, KeyError, ET.ParseError) as error:
+        print(f"Input error: {error}", file=sys.stderr)
+        return 2
+    if len(texts) < 60:
+        print("Advisory only: fewer than the 60-chapter reference openings.")
     mine = arc_metrics(texts)
     R = json.load(open(RANGES))["ranges"]
-    print(f"\n=== arc of {len(files)} chapters")
+    print(f"\n=== arc of {len(texts)} chapters")
     print(f"{'metric':<20}{'yours':>9}   {'references min/median/max':<28}result")
     low = 0
     for k, v in mine.items():
@@ -129,3 +177,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "--calibrate": calibrate(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_READERS)
     elif sys.argv[1] == "--compare": show(compare(sys.argv[2] if len(sys.argv) > 2 else DEFAULT_READERS))
     elif sys.argv[1] == "arc": sys.exit(arc(sys.argv[2:]))
+    else: print(__doc__); sys.exit(2)
